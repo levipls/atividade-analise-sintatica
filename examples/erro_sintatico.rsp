@@ -1,0 +1,2 @@
+spawn hp vida = 100
+chat(vida);

@@ -1,0 +1,21 @@
+=== RESPAWNSCRIPT: ÁRVORE SINTÁTICA ABSTRATA ===
+Programa @1:1
+  Declaracao [('hp', 'coins')] @1:10
+    hp [1] @1:18
+  Bloco @2:1
+    Declaracao [('buff', 'coins')] @3:16
+      buff [True] @3:24
+    Chat @4:5
+      Variavel [coins] @4:10
+  Chat @6:1
+    Variavel [coins] @6:6
+
+=== TABELA DE SÍMBOLOS (histórico dos escopos) ===
+nome | tipo | escopo | profundidade | declaração
+coins | hp | 0 | 0 | 1:10
+coins | buff | 1 | 1 | 3:16
+
+=== DIAGNÓSTICOS ===
+GG: programa aceito, sem erros.
+
+Código de retorno: 0

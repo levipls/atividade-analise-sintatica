@@ -1,0 +1,1671 @@
+Created by PLY version 3.11 (http://www.dabeaz.com/ply)
+
+Grammar
+
+Rule 0     S' -> program
+Rule 1     program -> statements
+Rule 2     statements -> statements statement
+Rule 3     statements -> empty
+Rule 4     empty -> <empty>
+Rule 5     statement -> SPAWN TYPE ID ASSIGN expression SEMI
+Rule 6     statement -> ID ASSIGN expression SEMI
+Rule 7     statement -> CHAT LPAREN expression RPAREN SEMI
+Rule 8     block -> LBRACE statements RBRACE
+Rule 9     statement -> block
+Rule 10    statement -> QUEST LPAREN expression RPAREN block optional_else
+Rule 11    optional_else -> OTHERWISE block
+Rule 12    optional_else -> empty
+Rule 13    statement -> RESPAWN LPAREN expression RPAREN block
+Rule 14    expression -> disjunction
+Rule 15    disjunction -> disjunction OR conjunction
+Rule 16    conjunction -> conjunction AND equality
+Rule 17    equality -> comparison EQ comparison
+Rule 18    equality -> comparison NE comparison
+Rule 19    comparison -> sum LT sum
+Rule 20    comparison -> sum LE sum
+Rule 21    comparison -> sum GT sum
+Rule 22    comparison -> sum GE sum
+Rule 23    sum -> sum PLUS product
+Rule 24    sum -> sum MINUS product
+Rule 25    product -> product TIMES unary
+Rule 26    product -> product DIVIDE unary
+Rule 27    disjunction -> conjunction
+Rule 28    conjunction -> equality
+Rule 29    equality -> comparison
+Rule 30    comparison -> sum
+Rule 31    sum -> product
+Rule 32    product -> unary
+Rule 33    unary -> primary
+Rule 34    unary -> MINUS unary
+Rule 35    unary -> NOT unary
+Rule 36    primary -> INT
+Rule 37    primary -> FLOAT
+Rule 38    primary -> BOOL
+Rule 39    primary -> ID
+Rule 40    primary -> LPAREN expression RPAREN
+
+Terminals, with rules where they appear
+
+AND                  : 16
+ASSIGN               : 5 6
+BOOL                 : 38
+CHAT                 : 7
+DIVIDE               : 26
+EQ                   : 17
+FLOAT                : 37
+GE                   : 22
+GT                   : 21
+ID                   : 5 6 39
+INT                  : 36
+LBRACE               : 8
+LE                   : 20
+LPAREN               : 7 10 13 40
+LT                   : 19
+MINUS                : 24 34
+NE                   : 18
+NOT                  : 35
+OR                   : 15
+OTHERWISE            : 11
+PLUS                 : 23
+QUEST                : 10
+RBRACE               : 8
+RESPAWN              : 13
+RPAREN               : 7 10 13 40
+SEMI                 : 5 6 7
+SPAWN                : 5
+TIMES                : 25
+TYPE                 : 5
+error                : 
+
+Nonterminals, with rules where they appear
+
+block                : 9 10 11 13
+comparison           : 17 17 18 18 29
+conjunction          : 15 16 27
+disjunction          : 14 15
+empty                : 3 12
+equality             : 16 28
+expression           : 5 6 7 10 13 40
+optional_else        : 10
+primary              : 33
+product              : 23 24 25 26 31
+program              : 0
+statement            : 2
+statements           : 1 2 8
+sum                  : 19 19 20 20 21 21 22 22 23 24 30
+unary                : 25 26 32 34 35
+
+Parsing method: LALR
+
+state 0
+
+    (0) S' -> . program
+    (1) program -> . statements
+    (2) statements -> . statements statement
+    (3) statements -> . empty
+    (4) empty -> .
+
+    SPAWN           reduce using rule 4 (empty -> .)
+    ID              reduce using rule 4 (empty -> .)
+    CHAT            reduce using rule 4 (empty -> .)
+    QUEST           reduce using rule 4 (empty -> .)
+    RESPAWN         reduce using rule 4 (empty -> .)
+    LBRACE          reduce using rule 4 (empty -> .)
+    $end            reduce using rule 4 (empty -> .)
+
+    program                        shift and go to state 1
+    statements                     shift and go to state 2
+    empty                          shift and go to state 3
+
+state 1
+
+    (0) S' -> program .
+
+
+
+state 2
+
+    (1) program -> statements .
+    (2) statements -> statements . statement
+    (5) statement -> . SPAWN TYPE ID ASSIGN expression SEMI
+    (6) statement -> . ID ASSIGN expression SEMI
+    (7) statement -> . CHAT LPAREN expression RPAREN SEMI
+    (9) statement -> . block
+    (10) statement -> . QUEST LPAREN expression RPAREN block optional_else
+    (13) statement -> . RESPAWN LPAREN expression RPAREN block
+    (8) block -> . LBRACE statements RBRACE
+
+    $end            reduce using rule 1 (program -> statements .)
+    SPAWN           shift and go to state 5
+    ID              shift and go to state 6
+    CHAT            shift and go to state 7
+    QUEST           shift and go to state 9
+    RESPAWN         shift and go to state 10
+    LBRACE          shift and go to state 11
+
+    statement                      shift and go to state 4
+    block                          shift and go to state 8
+
+state 3
+
+    (3) statements -> empty .
+
+    SPAWN           reduce using rule 3 (statements -> empty .)
+    ID              reduce using rule 3 (statements -> empty .)
+    CHAT            reduce using rule 3 (statements -> empty .)
+    QUEST           reduce using rule 3 (statements -> empty .)
+    RESPAWN         reduce using rule 3 (statements -> empty .)
+    LBRACE          reduce using rule 3 (statements -> empty .)
+    $end            reduce using rule 3 (statements -> empty .)
+    RBRACE          reduce using rule 3 (statements -> empty .)
+
+
+state 4
+
+    (2) statements -> statements statement .
+
+    SPAWN           reduce using rule 2 (statements -> statements statement .)
+    ID              reduce using rule 2 (statements -> statements statement .)
+    CHAT            reduce using rule 2 (statements -> statements statement .)
+    QUEST           reduce using rule 2 (statements -> statements statement .)
+    RESPAWN         reduce using rule 2 (statements -> statements statement .)
+    LBRACE          reduce using rule 2 (statements -> statements statement .)
+    $end            reduce using rule 2 (statements -> statements statement .)
+    RBRACE          reduce using rule 2 (statements -> statements statement .)
+
+
+state 5
+
+    (5) statement -> SPAWN . TYPE ID ASSIGN expression SEMI
+
+    TYPE            shift and go to state 12
+
+
+state 6
+
+    (6) statement -> ID . ASSIGN expression SEMI
+
+    ASSIGN          shift and go to state 13
+
+
+state 7
+
+    (7) statement -> CHAT . LPAREN expression RPAREN SEMI
+
+    LPAREN          shift and go to state 14
+
+
+state 8
+
+    (9) statement -> block .
+
+    SPAWN           reduce using rule 9 (statement -> block .)
+    ID              reduce using rule 9 (statement -> block .)
+    CHAT            reduce using rule 9 (statement -> block .)
+    QUEST           reduce using rule 9 (statement -> block .)
+    RESPAWN         reduce using rule 9 (statement -> block .)
+    LBRACE          reduce using rule 9 (statement -> block .)
+    $end            reduce using rule 9 (statement -> block .)
+    RBRACE          reduce using rule 9 (statement -> block .)
+
+
+state 9
+
+    (10) statement -> QUEST . LPAREN expression RPAREN block optional_else
+
+    LPAREN          shift and go to state 15
+
+
+state 10
+
+    (13) statement -> RESPAWN . LPAREN expression RPAREN block
+
+    LPAREN          shift and go to state 16
+
+
+state 11
+
+    (8) block -> LBRACE . statements RBRACE
+    (2) statements -> . statements statement
+    (3) statements -> . empty
+    (4) empty -> .
+
+    RBRACE          reduce using rule 4 (empty -> .)
+    SPAWN           reduce using rule 4 (empty -> .)
+    ID              reduce using rule 4 (empty -> .)
+    CHAT            reduce using rule 4 (empty -> .)
+    QUEST           reduce using rule 4 (empty -> .)
+    RESPAWN         reduce using rule 4 (empty -> .)
+    LBRACE          reduce using rule 4 (empty -> .)
+
+    statements                     shift and go to state 17
+    empty                          shift and go to state 3
+
+state 12
+
+    (5) statement -> SPAWN TYPE . ID ASSIGN expression SEMI
+
+    ID              shift and go to state 18
+
+
+state 13
+
+    (6) statement -> ID ASSIGN . expression SEMI
+    (14) expression -> . disjunction
+    (15) disjunction -> . disjunction OR conjunction
+    (27) disjunction -> . conjunction
+    (16) conjunction -> . conjunction AND equality
+    (28) conjunction -> . equality
+    (17) equality -> . comparison EQ comparison
+    (18) equality -> . comparison NE comparison
+    (29) equality -> . comparison
+    (19) comparison -> . sum LT sum
+    (20) comparison -> . sum LE sum
+    (21) comparison -> . sum GT sum
+    (22) comparison -> . sum GE sum
+    (30) comparison -> . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    expression                     shift and go to state 20
+    disjunction                    shift and go to state 21
+    conjunction                    shift and go to state 22
+    equality                       shift and go to state 23
+    comparison                     shift and go to state 24
+    sum                            shift and go to state 25
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 14
+
+    (7) statement -> CHAT LPAREN . expression RPAREN SEMI
+    (14) expression -> . disjunction
+    (15) disjunction -> . disjunction OR conjunction
+    (27) disjunction -> . conjunction
+    (16) conjunction -> . conjunction AND equality
+    (28) conjunction -> . equality
+    (17) equality -> . comparison EQ comparison
+    (18) equality -> . comparison NE comparison
+    (29) equality -> . comparison
+    (19) comparison -> . sum LT sum
+    (20) comparison -> . sum LE sum
+    (21) comparison -> . sum GT sum
+    (22) comparison -> . sum GE sum
+    (30) comparison -> . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    expression                     shift and go to state 35
+    disjunction                    shift and go to state 21
+    conjunction                    shift and go to state 22
+    equality                       shift and go to state 23
+    comparison                     shift and go to state 24
+    sum                            shift and go to state 25
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 15
+
+    (10) statement -> QUEST LPAREN . expression RPAREN block optional_else
+    (14) expression -> . disjunction
+    (15) disjunction -> . disjunction OR conjunction
+    (27) disjunction -> . conjunction
+    (16) conjunction -> . conjunction AND equality
+    (28) conjunction -> . equality
+    (17) equality -> . comparison EQ comparison
+    (18) equality -> . comparison NE comparison
+    (29) equality -> . comparison
+    (19) comparison -> . sum LT sum
+    (20) comparison -> . sum LE sum
+    (21) comparison -> . sum GT sum
+    (22) comparison -> . sum GE sum
+    (30) comparison -> . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    expression                     shift and go to state 36
+    disjunction                    shift and go to state 21
+    conjunction                    shift and go to state 22
+    equality                       shift and go to state 23
+    comparison                     shift and go to state 24
+    sum                            shift and go to state 25
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 16
+
+    (13) statement -> RESPAWN LPAREN . expression RPAREN block
+    (14) expression -> . disjunction
+    (15) disjunction -> . disjunction OR conjunction
+    (27) disjunction -> . conjunction
+    (16) conjunction -> . conjunction AND equality
+    (28) conjunction -> . equality
+    (17) equality -> . comparison EQ comparison
+    (18) equality -> . comparison NE comparison
+    (29) equality -> . comparison
+    (19) comparison -> . sum LT sum
+    (20) comparison -> . sum LE sum
+    (21) comparison -> . sum GT sum
+    (22) comparison -> . sum GE sum
+    (30) comparison -> . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    expression                     shift and go to state 37
+    disjunction                    shift and go to state 21
+    conjunction                    shift and go to state 22
+    equality                       shift and go to state 23
+    comparison                     shift and go to state 24
+    sum                            shift and go to state 25
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 17
+
+    (8) block -> LBRACE statements . RBRACE
+    (2) statements -> statements . statement
+    (5) statement -> . SPAWN TYPE ID ASSIGN expression SEMI
+    (6) statement -> . ID ASSIGN expression SEMI
+    (7) statement -> . CHAT LPAREN expression RPAREN SEMI
+    (9) statement -> . block
+    (10) statement -> . QUEST LPAREN expression RPAREN block optional_else
+    (13) statement -> . RESPAWN LPAREN expression RPAREN block
+    (8) block -> . LBRACE statements RBRACE
+
+    RBRACE          shift and go to state 38
+    SPAWN           shift and go to state 5
+    ID              shift and go to state 6
+    CHAT            shift and go to state 7
+    QUEST           shift and go to state 9
+    RESPAWN         shift and go to state 10
+    LBRACE          shift and go to state 11
+
+    statement                      shift and go to state 4
+    block                          shift and go to state 8
+
+state 18
+
+    (5) statement -> SPAWN TYPE ID . ASSIGN expression SEMI
+
+    ASSIGN          shift and go to state 39
+
+
+state 19
+
+    (39) primary -> ID .
+
+    TIMES           reduce using rule 39 (primary -> ID .)
+    DIVIDE          reduce using rule 39 (primary -> ID .)
+    LT              reduce using rule 39 (primary -> ID .)
+    LE              reduce using rule 39 (primary -> ID .)
+    GT              reduce using rule 39 (primary -> ID .)
+    GE              reduce using rule 39 (primary -> ID .)
+    PLUS            reduce using rule 39 (primary -> ID .)
+    MINUS           reduce using rule 39 (primary -> ID .)
+    EQ              reduce using rule 39 (primary -> ID .)
+    NE              reduce using rule 39 (primary -> ID .)
+    AND             reduce using rule 39 (primary -> ID .)
+    OR              reduce using rule 39 (primary -> ID .)
+    SEMI            reduce using rule 39 (primary -> ID .)
+    RPAREN          reduce using rule 39 (primary -> ID .)
+
+
+state 20
+
+    (6) statement -> ID ASSIGN expression . SEMI
+
+    SEMI            shift and go to state 40
+
+
+state 21
+
+    (14) expression -> disjunction .
+    (15) disjunction -> disjunction . OR conjunction
+
+    SEMI            reduce using rule 14 (expression -> disjunction .)
+    RPAREN          reduce using rule 14 (expression -> disjunction .)
+    OR              shift and go to state 41
+
+
+state 22
+
+    (27) disjunction -> conjunction .
+    (16) conjunction -> conjunction . AND equality
+
+    OR              reduce using rule 27 (disjunction -> conjunction .)
+    SEMI            reduce using rule 27 (disjunction -> conjunction .)
+    RPAREN          reduce using rule 27 (disjunction -> conjunction .)
+    AND             shift and go to state 42
+
+
+state 23
+
+    (28) conjunction -> equality .
+
+    AND             reduce using rule 28 (conjunction -> equality .)
+    OR              reduce using rule 28 (conjunction -> equality .)
+    SEMI            reduce using rule 28 (conjunction -> equality .)
+    RPAREN          reduce using rule 28 (conjunction -> equality .)
+
+
+state 24
+
+    (17) equality -> comparison . EQ comparison
+    (18) equality -> comparison . NE comparison
+    (29) equality -> comparison .
+
+    EQ              shift and go to state 43
+    NE              shift and go to state 44
+    AND             reduce using rule 29 (equality -> comparison .)
+    OR              reduce using rule 29 (equality -> comparison .)
+    SEMI            reduce using rule 29 (equality -> comparison .)
+    RPAREN          reduce using rule 29 (equality -> comparison .)
+
+
+state 25
+
+    (19) comparison -> sum . LT sum
+    (20) comparison -> sum . LE sum
+    (21) comparison -> sum . GT sum
+    (22) comparison -> sum . GE sum
+    (30) comparison -> sum .
+    (23) sum -> sum . PLUS product
+    (24) sum -> sum . MINUS product
+
+    LT              shift and go to state 45
+    LE              shift and go to state 46
+    GT              shift and go to state 47
+    GE              shift and go to state 48
+    EQ              reduce using rule 30 (comparison -> sum .)
+    NE              reduce using rule 30 (comparison -> sum .)
+    AND             reduce using rule 30 (comparison -> sum .)
+    OR              reduce using rule 30 (comparison -> sum .)
+    SEMI            reduce using rule 30 (comparison -> sum .)
+    RPAREN          reduce using rule 30 (comparison -> sum .)
+    PLUS            shift and go to state 49
+    MINUS           shift and go to state 50
+
+
+state 26
+
+    (31) sum -> product .
+    (25) product -> product . TIMES unary
+    (26) product -> product . DIVIDE unary
+
+    LT              reduce using rule 31 (sum -> product .)
+    LE              reduce using rule 31 (sum -> product .)
+    GT              reduce using rule 31 (sum -> product .)
+    GE              reduce using rule 31 (sum -> product .)
+    PLUS            reduce using rule 31 (sum -> product .)
+    MINUS           reduce using rule 31 (sum -> product .)
+    EQ              reduce using rule 31 (sum -> product .)
+    NE              reduce using rule 31 (sum -> product .)
+    AND             reduce using rule 31 (sum -> product .)
+    OR              reduce using rule 31 (sum -> product .)
+    SEMI            reduce using rule 31 (sum -> product .)
+    RPAREN          reduce using rule 31 (sum -> product .)
+    TIMES           shift and go to state 51
+    DIVIDE          shift and go to state 52
+
+
+state 27
+
+    (34) unary -> MINUS . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    unary                          shift and go to state 53
+    primary                        shift and go to state 29
+
+state 28
+
+    (32) product -> unary .
+
+    TIMES           reduce using rule 32 (product -> unary .)
+    DIVIDE          reduce using rule 32 (product -> unary .)
+    LT              reduce using rule 32 (product -> unary .)
+    LE              reduce using rule 32 (product -> unary .)
+    GT              reduce using rule 32 (product -> unary .)
+    GE              reduce using rule 32 (product -> unary .)
+    PLUS            reduce using rule 32 (product -> unary .)
+    MINUS           reduce using rule 32 (product -> unary .)
+    EQ              reduce using rule 32 (product -> unary .)
+    NE              reduce using rule 32 (product -> unary .)
+    AND             reduce using rule 32 (product -> unary .)
+    OR              reduce using rule 32 (product -> unary .)
+    SEMI            reduce using rule 32 (product -> unary .)
+    RPAREN          reduce using rule 32 (product -> unary .)
+
+
+state 29
+
+    (33) unary -> primary .
+
+    TIMES           reduce using rule 33 (unary -> primary .)
+    DIVIDE          reduce using rule 33 (unary -> primary .)
+    LT              reduce using rule 33 (unary -> primary .)
+    LE              reduce using rule 33 (unary -> primary .)
+    GT              reduce using rule 33 (unary -> primary .)
+    GE              reduce using rule 33 (unary -> primary .)
+    PLUS            reduce using rule 33 (unary -> primary .)
+    MINUS           reduce using rule 33 (unary -> primary .)
+    EQ              reduce using rule 33 (unary -> primary .)
+    NE              reduce using rule 33 (unary -> primary .)
+    AND             reduce using rule 33 (unary -> primary .)
+    OR              reduce using rule 33 (unary -> primary .)
+    SEMI            reduce using rule 33 (unary -> primary .)
+    RPAREN          reduce using rule 33 (unary -> primary .)
+
+
+state 30
+
+    (35) unary -> NOT . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    unary                          shift and go to state 54
+    primary                        shift and go to state 29
+
+state 31
+
+    (36) primary -> INT .
+
+    TIMES           reduce using rule 36 (primary -> INT .)
+    DIVIDE          reduce using rule 36 (primary -> INT .)
+    LT              reduce using rule 36 (primary -> INT .)
+    LE              reduce using rule 36 (primary -> INT .)
+    GT              reduce using rule 36 (primary -> INT .)
+    GE              reduce using rule 36 (primary -> INT .)
+    PLUS            reduce using rule 36 (primary -> INT .)
+    MINUS           reduce using rule 36 (primary -> INT .)
+    EQ              reduce using rule 36 (primary -> INT .)
+    NE              reduce using rule 36 (primary -> INT .)
+    AND             reduce using rule 36 (primary -> INT .)
+    OR              reduce using rule 36 (primary -> INT .)
+    SEMI            reduce using rule 36 (primary -> INT .)
+    RPAREN          reduce using rule 36 (primary -> INT .)
+
+
+state 32
+
+    (37) primary -> FLOAT .
+
+    TIMES           reduce using rule 37 (primary -> FLOAT .)
+    DIVIDE          reduce using rule 37 (primary -> FLOAT .)
+    LT              reduce using rule 37 (primary -> FLOAT .)
+    LE              reduce using rule 37 (primary -> FLOAT .)
+    GT              reduce using rule 37 (primary -> FLOAT .)
+    GE              reduce using rule 37 (primary -> FLOAT .)
+    PLUS            reduce using rule 37 (primary -> FLOAT .)
+    MINUS           reduce using rule 37 (primary -> FLOAT .)
+    EQ              reduce using rule 37 (primary -> FLOAT .)
+    NE              reduce using rule 37 (primary -> FLOAT .)
+    AND             reduce using rule 37 (primary -> FLOAT .)
+    OR              reduce using rule 37 (primary -> FLOAT .)
+    SEMI            reduce using rule 37 (primary -> FLOAT .)
+    RPAREN          reduce using rule 37 (primary -> FLOAT .)
+
+
+state 33
+
+    (38) primary -> BOOL .
+
+    TIMES           reduce using rule 38 (primary -> BOOL .)
+    DIVIDE          reduce using rule 38 (primary -> BOOL .)
+    LT              reduce using rule 38 (primary -> BOOL .)
+    LE              reduce using rule 38 (primary -> BOOL .)
+    GT              reduce using rule 38 (primary -> BOOL .)
+    GE              reduce using rule 38 (primary -> BOOL .)
+    PLUS            reduce using rule 38 (primary -> BOOL .)
+    MINUS           reduce using rule 38 (primary -> BOOL .)
+    EQ              reduce using rule 38 (primary -> BOOL .)
+    NE              reduce using rule 38 (primary -> BOOL .)
+    AND             reduce using rule 38 (primary -> BOOL .)
+    OR              reduce using rule 38 (primary -> BOOL .)
+    SEMI            reduce using rule 38 (primary -> BOOL .)
+    RPAREN          reduce using rule 38 (primary -> BOOL .)
+
+
+state 34
+
+    (40) primary -> LPAREN . expression RPAREN
+    (14) expression -> . disjunction
+    (15) disjunction -> . disjunction OR conjunction
+    (27) disjunction -> . conjunction
+    (16) conjunction -> . conjunction AND equality
+    (28) conjunction -> . equality
+    (17) equality -> . comparison EQ comparison
+    (18) equality -> . comparison NE comparison
+    (29) equality -> . comparison
+    (19) comparison -> . sum LT sum
+    (20) comparison -> . sum LE sum
+    (21) comparison -> . sum GT sum
+    (22) comparison -> . sum GE sum
+    (30) comparison -> . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    expression                     shift and go to state 55
+    disjunction                    shift and go to state 21
+    conjunction                    shift and go to state 22
+    equality                       shift and go to state 23
+    comparison                     shift and go to state 24
+    sum                            shift and go to state 25
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 35
+
+    (7) statement -> CHAT LPAREN expression . RPAREN SEMI
+
+    RPAREN          shift and go to state 56
+
+
+state 36
+
+    (10) statement -> QUEST LPAREN expression . RPAREN block optional_else
+
+    RPAREN          shift and go to state 57
+
+
+state 37
+
+    (13) statement -> RESPAWN LPAREN expression . RPAREN block
+
+    RPAREN          shift and go to state 58
+
+
+state 38
+
+    (8) block -> LBRACE statements RBRACE .
+
+    SPAWN           reduce using rule 8 (block -> LBRACE statements RBRACE .)
+    ID              reduce using rule 8 (block -> LBRACE statements RBRACE .)
+    CHAT            reduce using rule 8 (block -> LBRACE statements RBRACE .)
+    QUEST           reduce using rule 8 (block -> LBRACE statements RBRACE .)
+    RESPAWN         reduce using rule 8 (block -> LBRACE statements RBRACE .)
+    LBRACE          reduce using rule 8 (block -> LBRACE statements RBRACE .)
+    $end            reduce using rule 8 (block -> LBRACE statements RBRACE .)
+    RBRACE          reduce using rule 8 (block -> LBRACE statements RBRACE .)
+    OTHERWISE       reduce using rule 8 (block -> LBRACE statements RBRACE .)
+
+
+state 39
+
+    (5) statement -> SPAWN TYPE ID ASSIGN . expression SEMI
+    (14) expression -> . disjunction
+    (15) disjunction -> . disjunction OR conjunction
+    (27) disjunction -> . conjunction
+    (16) conjunction -> . conjunction AND equality
+    (28) conjunction -> . equality
+    (17) equality -> . comparison EQ comparison
+    (18) equality -> . comparison NE comparison
+    (29) equality -> . comparison
+    (19) comparison -> . sum LT sum
+    (20) comparison -> . sum LE sum
+    (21) comparison -> . sum GT sum
+    (22) comparison -> . sum GE sum
+    (30) comparison -> . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    expression                     shift and go to state 59
+    disjunction                    shift and go to state 21
+    conjunction                    shift and go to state 22
+    equality                       shift and go to state 23
+    comparison                     shift and go to state 24
+    sum                            shift and go to state 25
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 40
+
+    (6) statement -> ID ASSIGN expression SEMI .
+
+    SPAWN           reduce using rule 6 (statement -> ID ASSIGN expression SEMI .)
+    ID              reduce using rule 6 (statement -> ID ASSIGN expression SEMI .)
+    CHAT            reduce using rule 6 (statement -> ID ASSIGN expression SEMI .)
+    QUEST           reduce using rule 6 (statement -> ID ASSIGN expression SEMI .)
+    RESPAWN         reduce using rule 6 (statement -> ID ASSIGN expression SEMI .)
+    LBRACE          reduce using rule 6 (statement -> ID ASSIGN expression SEMI .)
+    $end            reduce using rule 6 (statement -> ID ASSIGN expression SEMI .)
+    RBRACE          reduce using rule 6 (statement -> ID ASSIGN expression SEMI .)
+
+
+state 41
+
+    (15) disjunction -> disjunction OR . conjunction
+    (16) conjunction -> . conjunction AND equality
+    (28) conjunction -> . equality
+    (17) equality -> . comparison EQ comparison
+    (18) equality -> . comparison NE comparison
+    (29) equality -> . comparison
+    (19) comparison -> . sum LT sum
+    (20) comparison -> . sum LE sum
+    (21) comparison -> . sum GT sum
+    (22) comparison -> . sum GE sum
+    (30) comparison -> . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    conjunction                    shift and go to state 60
+    equality                       shift and go to state 23
+    comparison                     shift and go to state 24
+    sum                            shift and go to state 25
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 42
+
+    (16) conjunction -> conjunction AND . equality
+    (17) equality -> . comparison EQ comparison
+    (18) equality -> . comparison NE comparison
+    (29) equality -> . comparison
+    (19) comparison -> . sum LT sum
+    (20) comparison -> . sum LE sum
+    (21) comparison -> . sum GT sum
+    (22) comparison -> . sum GE sum
+    (30) comparison -> . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    equality                       shift and go to state 61
+    comparison                     shift and go to state 24
+    sum                            shift and go to state 25
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 43
+
+    (17) equality -> comparison EQ . comparison
+    (19) comparison -> . sum LT sum
+    (20) comparison -> . sum LE sum
+    (21) comparison -> . sum GT sum
+    (22) comparison -> . sum GE sum
+    (30) comparison -> . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    comparison                     shift and go to state 62
+    sum                            shift and go to state 25
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 44
+
+    (18) equality -> comparison NE . comparison
+    (19) comparison -> . sum LT sum
+    (20) comparison -> . sum LE sum
+    (21) comparison -> . sum GT sum
+    (22) comparison -> . sum GE sum
+    (30) comparison -> . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    comparison                     shift and go to state 63
+    sum                            shift and go to state 25
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 45
+
+    (19) comparison -> sum LT . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    sum                            shift and go to state 64
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 46
+
+    (20) comparison -> sum LE . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    sum                            shift and go to state 65
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 47
+
+    (21) comparison -> sum GT . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    sum                            shift and go to state 66
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 48
+
+    (22) comparison -> sum GE . sum
+    (23) sum -> . sum PLUS product
+    (24) sum -> . sum MINUS product
+    (31) sum -> . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    sum                            shift and go to state 67
+    product                        shift and go to state 26
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 49
+
+    (23) sum -> sum PLUS . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    product                        shift and go to state 68
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 50
+
+    (24) sum -> sum MINUS . product
+    (25) product -> . product TIMES unary
+    (26) product -> . product DIVIDE unary
+    (32) product -> . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    product                        shift and go to state 69
+    unary                          shift and go to state 28
+    primary                        shift and go to state 29
+
+state 51
+
+    (25) product -> product TIMES . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    unary                          shift and go to state 70
+    primary                        shift and go to state 29
+
+state 52
+
+    (26) product -> product DIVIDE . unary
+    (33) unary -> . primary
+    (34) unary -> . MINUS unary
+    (35) unary -> . NOT unary
+    (36) primary -> . INT
+    (37) primary -> . FLOAT
+    (38) primary -> . BOOL
+    (39) primary -> . ID
+    (40) primary -> . LPAREN expression RPAREN
+
+    MINUS           shift and go to state 27
+    NOT             shift and go to state 30
+    INT             shift and go to state 31
+    FLOAT           shift and go to state 32
+    BOOL            shift and go to state 33
+    ID              shift and go to state 19
+    LPAREN          shift and go to state 34
+
+    unary                          shift and go to state 71
+    primary                        shift and go to state 29
+
+state 53
+
+    (34) unary -> MINUS unary .
+
+    TIMES           reduce using rule 34 (unary -> MINUS unary .)
+    DIVIDE          reduce using rule 34 (unary -> MINUS unary .)
+    LT              reduce using rule 34 (unary -> MINUS unary .)
+    LE              reduce using rule 34 (unary -> MINUS unary .)
+    GT              reduce using rule 34 (unary -> MINUS unary .)
+    GE              reduce using rule 34 (unary -> MINUS unary .)
+    PLUS            reduce using rule 34 (unary -> MINUS unary .)
+    MINUS           reduce using rule 34 (unary -> MINUS unary .)
+    EQ              reduce using rule 34 (unary -> MINUS unary .)
+    NE              reduce using rule 34 (unary -> MINUS unary .)
+    AND             reduce using rule 34 (unary -> MINUS unary .)
+    OR              reduce using rule 34 (unary -> MINUS unary .)
+    SEMI            reduce using rule 34 (unary -> MINUS unary .)
+    RPAREN          reduce using rule 34 (unary -> MINUS unary .)
+
+
+state 54
+
+    (35) unary -> NOT unary .
+
+    TIMES           reduce using rule 35 (unary -> NOT unary .)
+    DIVIDE          reduce using rule 35 (unary -> NOT unary .)
+    LT              reduce using rule 35 (unary -> NOT unary .)
+    LE              reduce using rule 35 (unary -> NOT unary .)
+    GT              reduce using rule 35 (unary -> NOT unary .)
+    GE              reduce using rule 35 (unary -> NOT unary .)
+    PLUS            reduce using rule 35 (unary -> NOT unary .)
+    MINUS           reduce using rule 35 (unary -> NOT unary .)
+    EQ              reduce using rule 35 (unary -> NOT unary .)
+    NE              reduce using rule 35 (unary -> NOT unary .)
+    AND             reduce using rule 35 (unary -> NOT unary .)
+    OR              reduce using rule 35 (unary -> NOT unary .)
+    SEMI            reduce using rule 35 (unary -> NOT unary .)
+    RPAREN          reduce using rule 35 (unary -> NOT unary .)
+
+
+state 55
+
+    (40) primary -> LPAREN expression . RPAREN
+
+    RPAREN          shift and go to state 72
+
+
+state 56
+
+    (7) statement -> CHAT LPAREN expression RPAREN . SEMI
+
+    SEMI            shift and go to state 73
+
+
+state 57
+
+    (10) statement -> QUEST LPAREN expression RPAREN . block optional_else
+    (8) block -> . LBRACE statements RBRACE
+
+    LBRACE          shift and go to state 11
+
+    block                          shift and go to state 74
+
+state 58
+
+    (13) statement -> RESPAWN LPAREN expression RPAREN . block
+    (8) block -> . LBRACE statements RBRACE
+
+    LBRACE          shift and go to state 11
+
+    block                          shift and go to state 75
+
+state 59
+
+    (5) statement -> SPAWN TYPE ID ASSIGN expression . SEMI
+
+    SEMI            shift and go to state 76
+
+
+state 60
+
+    (15) disjunction -> disjunction OR conjunction .
+    (16) conjunction -> conjunction . AND equality
+
+    OR              reduce using rule 15 (disjunction -> disjunction OR conjunction .)
+    SEMI            reduce using rule 15 (disjunction -> disjunction OR conjunction .)
+    RPAREN          reduce using rule 15 (disjunction -> disjunction OR conjunction .)
+    AND             shift and go to state 42
+
+
+state 61
+
+    (16) conjunction -> conjunction AND equality .
+
+    AND             reduce using rule 16 (conjunction -> conjunction AND equality .)
+    OR              reduce using rule 16 (conjunction -> conjunction AND equality .)
+    SEMI            reduce using rule 16 (conjunction -> conjunction AND equality .)
+    RPAREN          reduce using rule 16 (conjunction -> conjunction AND equality .)
+
+
+state 62
+
+    (17) equality -> comparison EQ comparison .
+
+    AND             reduce using rule 17 (equality -> comparison EQ comparison .)
+    OR              reduce using rule 17 (equality -> comparison EQ comparison .)
+    SEMI            reduce using rule 17 (equality -> comparison EQ comparison .)
+    RPAREN          reduce using rule 17 (equality -> comparison EQ comparison .)
+
+
+state 63
+
+    (18) equality -> comparison NE comparison .
+
+    AND             reduce using rule 18 (equality -> comparison NE comparison .)
+    OR              reduce using rule 18 (equality -> comparison NE comparison .)
+    SEMI            reduce using rule 18 (equality -> comparison NE comparison .)
+    RPAREN          reduce using rule 18 (equality -> comparison NE comparison .)
+
+
+state 64
+
+    (19) comparison -> sum LT sum .
+    (23) sum -> sum . PLUS product
+    (24) sum -> sum . MINUS product
+
+    EQ              reduce using rule 19 (comparison -> sum LT sum .)
+    NE              reduce using rule 19 (comparison -> sum LT sum .)
+    AND             reduce using rule 19 (comparison -> sum LT sum .)
+    OR              reduce using rule 19 (comparison -> sum LT sum .)
+    SEMI            reduce using rule 19 (comparison -> sum LT sum .)
+    RPAREN          reduce using rule 19 (comparison -> sum LT sum .)
+    PLUS            shift and go to state 49
+    MINUS           shift and go to state 50
+
+
+state 65
+
+    (20) comparison -> sum LE sum .
+    (23) sum -> sum . PLUS product
+    (24) sum -> sum . MINUS product
+
+    EQ              reduce using rule 20 (comparison -> sum LE sum .)
+    NE              reduce using rule 20 (comparison -> sum LE sum .)
+    AND             reduce using rule 20 (comparison -> sum LE sum .)
+    OR              reduce using rule 20 (comparison -> sum LE sum .)
+    SEMI            reduce using rule 20 (comparison -> sum LE sum .)
+    RPAREN          reduce using rule 20 (comparison -> sum LE sum .)
+    PLUS            shift and go to state 49
+    MINUS           shift and go to state 50
+
+
+state 66
+
+    (21) comparison -> sum GT sum .
+    (23) sum -> sum . PLUS product
+    (24) sum -> sum . MINUS product
+
+    EQ              reduce using rule 21 (comparison -> sum GT sum .)
+    NE              reduce using rule 21 (comparison -> sum GT sum .)
+    AND             reduce using rule 21 (comparison -> sum GT sum .)
+    OR              reduce using rule 21 (comparison -> sum GT sum .)
+    SEMI            reduce using rule 21 (comparison -> sum GT sum .)
+    RPAREN          reduce using rule 21 (comparison -> sum GT sum .)
+    PLUS            shift and go to state 49
+    MINUS           shift and go to state 50
+
+
+state 67
+
+    (22) comparison -> sum GE sum .
+    (23) sum -> sum . PLUS product
+    (24) sum -> sum . MINUS product
+
+    EQ              reduce using rule 22 (comparison -> sum GE sum .)
+    NE              reduce using rule 22 (comparison -> sum GE sum .)
+    AND             reduce using rule 22 (comparison -> sum GE sum .)
+    OR              reduce using rule 22 (comparison -> sum GE sum .)
+    SEMI            reduce using rule 22 (comparison -> sum GE sum .)
+    RPAREN          reduce using rule 22 (comparison -> sum GE sum .)
+    PLUS            shift and go to state 49
+    MINUS           shift and go to state 50
+
+
+state 68
+
+    (23) sum -> sum PLUS product .
+    (25) product -> product . TIMES unary
+    (26) product -> product . DIVIDE unary
+
+    LT              reduce using rule 23 (sum -> sum PLUS product .)
+    LE              reduce using rule 23 (sum -> sum PLUS product .)
+    GT              reduce using rule 23 (sum -> sum PLUS product .)
+    GE              reduce using rule 23 (sum -> sum PLUS product .)
+    PLUS            reduce using rule 23 (sum -> sum PLUS product .)
+    MINUS           reduce using rule 23 (sum -> sum PLUS product .)
+    EQ              reduce using rule 23 (sum -> sum PLUS product .)
+    NE              reduce using rule 23 (sum -> sum PLUS product .)
+    AND             reduce using rule 23 (sum -> sum PLUS product .)
+    OR              reduce using rule 23 (sum -> sum PLUS product .)
+    SEMI            reduce using rule 23 (sum -> sum PLUS product .)
+    RPAREN          reduce using rule 23 (sum -> sum PLUS product .)
+    TIMES           shift and go to state 51
+    DIVIDE          shift and go to state 52
+
+
+state 69
+
+    (24) sum -> sum MINUS product .
+    (25) product -> product . TIMES unary
+    (26) product -> product . DIVIDE unary
+
+    LT              reduce using rule 24 (sum -> sum MINUS product .)
+    LE              reduce using rule 24 (sum -> sum MINUS product .)
+    GT              reduce using rule 24 (sum -> sum MINUS product .)
+    GE              reduce using rule 24 (sum -> sum MINUS product .)
+    PLUS            reduce using rule 24 (sum -> sum MINUS product .)
+    MINUS           reduce using rule 24 (sum -> sum MINUS product .)
+    EQ              reduce using rule 24 (sum -> sum MINUS product .)
+    NE              reduce using rule 24 (sum -> sum MINUS product .)
+    AND             reduce using rule 24 (sum -> sum MINUS product .)
+    OR              reduce using rule 24 (sum -> sum MINUS product .)
+    SEMI            reduce using rule 24 (sum -> sum MINUS product .)
+    RPAREN          reduce using rule 24 (sum -> sum MINUS product .)
+    TIMES           shift and go to state 51
+    DIVIDE          shift and go to state 52
+
+
+state 70
+
+    (25) product -> product TIMES unary .
+
+    TIMES           reduce using rule 25 (product -> product TIMES unary .)
+    DIVIDE          reduce using rule 25 (product -> product TIMES unary .)
+    LT              reduce using rule 25 (product -> product TIMES unary .)
+    LE              reduce using rule 25 (product -> product TIMES unary .)
+    GT              reduce using rule 25 (product -> product TIMES unary .)
+    GE              reduce using rule 25 (product -> product TIMES unary .)
+    PLUS            reduce using rule 25 (product -> product TIMES unary .)
+    MINUS           reduce using rule 25 (product -> product TIMES unary .)
+    EQ              reduce using rule 25 (product -> product TIMES unary .)
+    NE              reduce using rule 25 (product -> product TIMES unary .)
+    AND             reduce using rule 25 (product -> product TIMES unary .)
+    OR              reduce using rule 25 (product -> product TIMES unary .)
+    SEMI            reduce using rule 25 (product -> product TIMES unary .)
+    RPAREN          reduce using rule 25 (product -> product TIMES unary .)
+
+
+state 71
+
+    (26) product -> product DIVIDE unary .
+
+    TIMES           reduce using rule 26 (product -> product DIVIDE unary .)
+    DIVIDE          reduce using rule 26 (product -> product DIVIDE unary .)
+    LT              reduce using rule 26 (product -> product DIVIDE unary .)
+    LE              reduce using rule 26 (product -> product DIVIDE unary .)
+    GT              reduce using rule 26 (product -> product DIVIDE unary .)
+    GE              reduce using rule 26 (product -> product DIVIDE unary .)
+    PLUS            reduce using rule 26 (product -> product DIVIDE unary .)
+    MINUS           reduce using rule 26 (product -> product DIVIDE unary .)
+    EQ              reduce using rule 26 (product -> product DIVIDE unary .)
+    NE              reduce using rule 26 (product -> product DIVIDE unary .)
+    AND             reduce using rule 26 (product -> product DIVIDE unary .)
+    OR              reduce using rule 26 (product -> product DIVIDE unary .)
+    SEMI            reduce using rule 26 (product -> product DIVIDE unary .)
+    RPAREN          reduce using rule 26 (product -> product DIVIDE unary .)
+
+
+state 72
+
+    (40) primary -> LPAREN expression RPAREN .
+
+    TIMES           reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    DIVIDE          reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    LT              reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    LE              reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    GT              reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    GE              reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    PLUS            reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    MINUS           reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    EQ              reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    NE              reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    AND             reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    OR              reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    SEMI            reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+    RPAREN          reduce using rule 40 (primary -> LPAREN expression RPAREN .)
+
+
+state 73
+
+    (7) statement -> CHAT LPAREN expression RPAREN SEMI .
+
+    SPAWN           reduce using rule 7 (statement -> CHAT LPAREN expression RPAREN SEMI .)
+    ID              reduce using rule 7 (statement -> CHAT LPAREN expression RPAREN SEMI .)
+    CHAT            reduce using rule 7 (statement -> CHAT LPAREN expression RPAREN SEMI .)
+    QUEST           reduce using rule 7 (statement -> CHAT LPAREN expression RPAREN SEMI .)
+    RESPAWN         reduce using rule 7 (statement -> CHAT LPAREN expression RPAREN SEMI .)
+    LBRACE          reduce using rule 7 (statement -> CHAT LPAREN expression RPAREN SEMI .)
+    $end            reduce using rule 7 (statement -> CHAT LPAREN expression RPAREN SEMI .)
+    RBRACE          reduce using rule 7 (statement -> CHAT LPAREN expression RPAREN SEMI .)
+
+
+state 74
+
+    (10) statement -> QUEST LPAREN expression RPAREN block . optional_else
+    (11) optional_else -> . OTHERWISE block
+    (12) optional_else -> . empty
+    (4) empty -> .
+
+    OTHERWISE       shift and go to state 78
+    SPAWN           reduce using rule 4 (empty -> .)
+    ID              reduce using rule 4 (empty -> .)
+    CHAT            reduce using rule 4 (empty -> .)
+    QUEST           reduce using rule 4 (empty -> .)
+    RESPAWN         reduce using rule 4 (empty -> .)
+    LBRACE          reduce using rule 4 (empty -> .)
+    $end            reduce using rule 4 (empty -> .)
+    RBRACE          reduce using rule 4 (empty -> .)
+
+    optional_else                  shift and go to state 77
+    empty                          shift and go to state 79
+
+state 75
+
+    (13) statement -> RESPAWN LPAREN expression RPAREN block .
+
+    SPAWN           reduce using rule 13 (statement -> RESPAWN LPAREN expression RPAREN block .)
+    ID              reduce using rule 13 (statement -> RESPAWN LPAREN expression RPAREN block .)
+    CHAT            reduce using rule 13 (statement -> RESPAWN LPAREN expression RPAREN block .)
+    QUEST           reduce using rule 13 (statement -> RESPAWN LPAREN expression RPAREN block .)
+    RESPAWN         reduce using rule 13 (statement -> RESPAWN LPAREN expression RPAREN block .)
+    LBRACE          reduce using rule 13 (statement -> RESPAWN LPAREN expression RPAREN block .)
+    $end            reduce using rule 13 (statement -> RESPAWN LPAREN expression RPAREN block .)
+    RBRACE          reduce using rule 13 (statement -> RESPAWN LPAREN expression RPAREN block .)
+
+
+state 76
+
+    (5) statement -> SPAWN TYPE ID ASSIGN expression SEMI .
+
+    SPAWN           reduce using rule 5 (statement -> SPAWN TYPE ID ASSIGN expression SEMI .)
+    ID              reduce using rule 5 (statement -> SPAWN TYPE ID ASSIGN expression SEMI .)
+    CHAT            reduce using rule 5 (statement -> SPAWN TYPE ID ASSIGN expression SEMI .)
+    QUEST           reduce using rule 5 (statement -> SPAWN TYPE ID ASSIGN expression SEMI .)
+    RESPAWN         reduce using rule 5 (statement -> SPAWN TYPE ID ASSIGN expression SEMI .)
+    LBRACE          reduce using rule 5 (statement -> SPAWN TYPE ID ASSIGN expression SEMI .)
+    $end            reduce using rule 5 (statement -> SPAWN TYPE ID ASSIGN expression SEMI .)
+    RBRACE          reduce using rule 5 (statement -> SPAWN TYPE ID ASSIGN expression SEMI .)
+
+
+state 77
+
+    (10) statement -> QUEST LPAREN expression RPAREN block optional_else .
+
+    SPAWN           reduce using rule 10 (statement -> QUEST LPAREN expression RPAREN block optional_else .)
+    ID              reduce using rule 10 (statement -> QUEST LPAREN expression RPAREN block optional_else .)
+    CHAT            reduce using rule 10 (statement -> QUEST LPAREN expression RPAREN block optional_else .)
+    QUEST           reduce using rule 10 (statement -> QUEST LPAREN expression RPAREN block optional_else .)
+    RESPAWN         reduce using rule 10 (statement -> QUEST LPAREN expression RPAREN block optional_else .)
+    LBRACE          reduce using rule 10 (statement -> QUEST LPAREN expression RPAREN block optional_else .)
+    $end            reduce using rule 10 (statement -> QUEST LPAREN expression RPAREN block optional_else .)
+    RBRACE          reduce using rule 10 (statement -> QUEST LPAREN expression RPAREN block optional_else .)
+
+
+state 78
+
+    (11) optional_else -> OTHERWISE . block
+    (8) block -> . LBRACE statements RBRACE
+
+    LBRACE          shift and go to state 11
+
+    block                          shift and go to state 80
+
+state 79
+
+    (12) optional_else -> empty .
+
+    SPAWN           reduce using rule 12 (optional_else -> empty .)
+    ID              reduce using rule 12 (optional_else -> empty .)
+    CHAT            reduce using rule 12 (optional_else -> empty .)
+    QUEST           reduce using rule 12 (optional_else -> empty .)
+    RESPAWN         reduce using rule 12 (optional_else -> empty .)
+    LBRACE          reduce using rule 12 (optional_else -> empty .)
+    $end            reduce using rule 12 (optional_else -> empty .)
+    RBRACE          reduce using rule 12 (optional_else -> empty .)
+
+
+state 80
+
+    (11) optional_else -> OTHERWISE block .
+
+    SPAWN           reduce using rule 11 (optional_else -> OTHERWISE block .)
+    ID              reduce using rule 11 (optional_else -> OTHERWISE block .)
+    CHAT            reduce using rule 11 (optional_else -> OTHERWISE block .)
+    QUEST           reduce using rule 11 (optional_else -> OTHERWISE block .)
+    RESPAWN         reduce using rule 11 (optional_else -> OTHERWISE block .)
+    LBRACE          reduce using rule 11 (optional_else -> OTHERWISE block .)
+    $end            reduce using rule 11 (optional_else -> OTHERWISE block .)
+    RBRACE          reduce using rule 11 (optional_else -> OTHERWISE block .)
+

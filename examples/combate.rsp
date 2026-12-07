@@ -1,0 +1,18 @@
+// O boss aceita pix? Nao, apenas dano tipado.
+spawn hp vida = 100;
+spawn hp pocoes = 3;
+spawn mana dano = 12.5;
+spawn buff bossVivo = win;
+respawn (pocoes > 0 && bossVivo) {
+    vida = vida - 10;
+    pocoes = pocoes - 1;
+    quest (vida < 50) {
+        spawn hp cura = 20;
+        vida = vida + cura;
+        chat(vida);
+    } otherwise {
+        chat(dano * 2);
+    }
+    bossVivo = pocoes > 0;
+}
+chat(vida);

@@ -1,0 +1,62 @@
+=== RESPAWNSCRIPT: ÁRVORE SINTÁTICA ABSTRATA ===
+Programa @1:1
+  Declaracao [('hp', 'vida')] @2:10
+    hp [100] @2:17
+  Declaracao [('hp', 'pocoes')] @3:10
+    hp [3] @3:19
+  Declaracao [('mana', 'dano')] @4:12
+    mana [12.5] @4:19
+  Declaracao [('buff', 'bossVivo')] @5:12
+    buff [True] @5:23
+  Respawn @6:1
+    Binario [&&] @6:21
+      Binario [>] @6:17
+        Variavel [pocoes] @6:10
+        hp [0] @6:19
+      Variavel [bossVivo] @6:24
+    Bloco @6:34
+      Atribuicao [vida] @7:5
+        Binario [-] @7:17
+          Variavel [vida] @7:12
+          hp [10] @7:19
+      Atribuicao [pocoes] @8:5
+        Binario [-] @8:21
+          Variavel [pocoes] @8:14
+          hp [1] @8:23
+      Quest @9:5
+        Binario [<] @9:17
+          Variavel [vida] @9:12
+          hp [50] @9:19
+        Bloco @9:23
+          Declaracao [('hp', 'cura')] @10:18
+            hp [20] @10:25
+          Atribuicao [vida] @11:9
+            Binario [+] @11:21
+              Variavel [vida] @11:16
+              Variavel [cura] @11:23
+          Chat @12:9
+            Variavel [vida] @12:14
+        Bloco @13:17
+          Chat @14:9
+            Binario [*] @14:19
+              Variavel [dano] @14:14
+              hp [2] @14:21
+      Atribuicao [bossVivo] @16:5
+        Binario [>] @16:23
+          Variavel [pocoes] @16:16
+          hp [0] @16:25
+  Chat @18:1
+    Variavel [vida] @18:6
+
+=== TABELA DE SÍMBOLOS (histórico dos escopos) ===
+nome | tipo | escopo | profundidade | declaração
+vida | hp | 0 | 0 | 2:10
+pocoes | hp | 0 | 0 | 3:10
+dano | mana | 0 | 0 | 4:12
+bossVivo | buff | 0 | 0 | 5:12
+cura | hp | 2 | 2 | 10:18
+
+=== DIAGNÓSTICOS ===
+GG: programa aceito, sem erros.
+
+Código de retorno: 0

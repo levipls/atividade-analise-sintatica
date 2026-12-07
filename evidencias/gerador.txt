@@ -1,0 +1,2 @@
+Generating LALR tables
+Nenhum conflito shift/reduce ou reduce/reduce reportado.

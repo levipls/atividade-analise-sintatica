@@ -1,0 +1,10 @@
+spawn hp vida = 100;
+spawn hp vida = 80;
+spawn buff escudo = 42;
+fantasma = 10;
+quest (vida) {
+    spawn hp segredo = 1;
+}
+chat(segredo);
+vida = 2.5;
+chat(win + 1);

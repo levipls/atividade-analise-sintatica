@@ -1,0 +1,6 @@
+Build: PyInstaller 6.11.1, Python 3.12.16, Windows x64.
+Geração do EXE: concluída.
+Teste de abertura: bloqueado pelo Controle de Aplicativo do Windows.
+O binário não teve sua execução validada neste ambiente.
+A versão Python passou nos 27 testes automatizados.
+SHA256 EXE: d414b9d4d00ebfd387d9427cb03a9c0bc7fa3cb4d28071663759fce28b87af8c

@@ -1,0 +1,11 @@
+=== RESPAWNSCRIPT: ÁRVORE SINTÁTICA ABSTRATA ===
+Indisponível: entrada rejeitada antes da análise semântica.
+
+=== TABELA DE SÍMBOLOS (histórico dos escopos) ===
+nome | tipo | escopo | profundidade | declaração
+
+=== DIAGNÓSTICOS ===
+LÉXICO 1:22: Caractere não reconhecido: '@'.
+GAME OVER: programa rejeitado.
+
+Código de retorno: 1

@@ -1,0 +1,33 @@
+=== RESPAWNSCRIPT: ÁRVORE SINTÁTICA ABSTRATA ===
+Programa @1:1
+  Declaracao [('hp', 'vida')] @2:10
+    hp [100] @2:17
+  Declaracao [('hp', 'dano')] @3:10
+    hp [25] @3:17
+  Declaracao [('buff', 'escudo')] @4:12
+    buff [True] @4:21
+  Quest @6:1
+    Variavel [escudo] @6:8
+    Bloco @6:16
+      Atribuicao [vida] @7:5
+        Binario [-] @7:17
+          Variavel [vida] @7:12
+          hp [5] @7:19
+    Bloco @8:13
+      Atribuicao [vida] @9:5
+        Binario [-] @9:17
+          Variavel [vida] @9:12
+          Variavel [dano] @9:19
+  Chat @12:1
+    Variavel [vida] @12:6
+
+=== TABELA DE SÍMBOLOS (histórico dos escopos) ===
+nome | tipo | escopo | profundidade | declaração
+vida | hp | 0 | 0 | 2:10
+dano | hp | 0 | 0 | 3:10
+escudo | buff | 0 | 0 | 4:12
+
+=== DIAGNÓSTICOS ===
+GG: programa aceito, sem erros.
+
+Código de retorno: 0

@@ -1,0 +1,32 @@
+test_assignment_undeclared (test_analyzer.FrontendTests.test_assignment_undeclared) ... ok
+test_associativity (test_analyzer.FrontendTests.test_associativity) ... ok
+test_cli_json_and_exit_codes (test_analyzer.FrontendTests.test_cli_json_and_exit_codes) ... ok
+test_cli_missing_file (test_analyzer.FrontendTests.test_cli_missing_file) ... ok
+test_comparison_chain_rejected (test_analyzer.FrontendTests.test_comparison_chain_rejected) ... ok
+test_division_result (test_analyzer.FrontendTests.test_division_result) ... ok
+test_empty_program (test_analyzer.FrontendTests.test_empty_program) ... ok
+test_example_combat (test_analyzer.FrontendTests.test_example_combat) ... ok
+test_invalid_types (test_analyzer.FrontendTests.test_invalid_types) ... ok
+test_lexer_keywords_and_longest_operators (test_analyzer.FrontendTests.test_lexer_keywords_and_longest_operators) ... ok
+test_lexical_coordinates_and_abort (test_analyzer.FrontendTests.test_lexical_coordinates_and_abort) ... ok
+test_logical_precedence_and_unary (test_analyzer.FrontendTests.test_logical_precedence_and_unary) ... ok
+test_missing_semicolon (test_analyzer.FrontendTests.test_missing_semicolon) ... ok
+test_multiple_semantic_errors (test_analyzer.FrontendTests.test_multiple_semantic_errors) ... ok
+test_numeric_conditions (test_analyzer.FrontendTests.test_numeric_conditions) ... ok
+test_operator_domains (test_analyzer.FrontendTests.test_operator_domains) ... ok
+test_precedence (test_analyzer.FrontendTests.test_precedence) ... ok
+test_redeclaration (test_analyzer.FrontendTests.test_redeclaration) ... ok
+test_repeated_analysis_isolated (test_analyzer.FrontendTests.test_repeated_analysis_isolated) ... ok
+test_scope_exit (test_analyzer.FrontendTests.test_scope_exit) ... ok
+test_self_initialization (test_analyzer.FrontendTests.test_self_initialization) ... ok
+test_shadow_and_scope_history (test_analyzer.FrontendTests.test_shadow_and_scope_history) ... ok
+test_shadow_initializer_uses_outer (test_analyzer.FrontendTests.test_shadow_initializer_uses_outer) ... ok
+test_sibling_scopes (test_analyzer.FrontendTests.test_sibling_scopes) ... ok
+test_types_promotion (test_analyzer.FrontendTests.test_types_promotion) ... ok
+test_unclosed_block_eof (test_analyzer.FrontendTests.test_unclosed_block_eof) ... ok
+test_use_before_declaration (test_analyzer.FrontendTests.test_use_before_declaration) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 0.810s
+
+OK

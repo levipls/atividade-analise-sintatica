@@ -1,0 +1,8 @@
+spawn hp vida = 10 + 2 * 3;
+spawn buff escudo = win;
+quest (escudo && vida > 0) {
+    spawn mana bonus = vida / 2;
+    chat(bonus);
+} otherwise {
+    chat(0);
+}

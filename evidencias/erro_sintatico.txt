@@ -1,0 +1,11 @@
+=== RESPAWNSCRIPT: ÁRVORE SINTÁTICA ABSTRATA ===
+Indisponível: entrada rejeitada antes da análise semântica.
+
+=== TABELA DE SÍMBOLOS (histórico dos escopos) ===
+nome | tipo | escopo | profundidade | declaração
+
+=== DIAGNÓSTICOS ===
+SINTÁTICO 2:1: Token inesperado: 'chat' (CHAT).
+GAME OVER: programa rejeitado.
+
+Código de retorno: 1

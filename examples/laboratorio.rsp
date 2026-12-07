@@ -1,0 +1,12 @@
+// Seu laboratorio: edite, salve e analise pelo menu!
+spawn hp vida = 100;
+spawn hp dano = 25;
+spawn buff escudo = win;
+
+quest (escudo) {
+    vida = vida - 5;
+} otherwise {
+    vida = vida - dano;
+}
+
+chat(vida);

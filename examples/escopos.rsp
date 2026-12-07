@@ -1,0 +1,6 @@
+spawn hp coins = 1;
+{
+    spawn buff coins = win;
+    chat(coins);
+}
+chat(coins);

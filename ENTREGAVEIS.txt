@@ -1,0 +1,38 @@
+ENTREGÁVEIS - RESPAWNSCRIPT
+
+1. Relatório: Relatorio_RespawnScript.pdf
+   Contém GLC formal, tabela de símbolos, regras semânticas,
+   configuração, exemplos de AST/símbolos e resultados dos testes.
+
+2. Especificações dos geradores PLY (alternativa em Python permitida):
+   lexer.py: expressões regulares e ações do gerador léxico.
+   parser.py: produções da GLC e ações do gerador sintático LALR(1).
+   São os equivalentes PLY das especificações .flex/.cup do Java.
+
+3. Analisador integrado:
+   main.py, model.py, semantic.py, lexer.py e parser.py.
+   PLY 3.11 incluído em ply/; requirements.txt fixa a dependência.
+   Execute: python main.py examples/combate.rsp
+   Menu Windows: Testar_RespawnScript.bat.
+   Instruções completas: README.txt.
+
+4. Executável Windows x64: RespawnScript.exe.
+   Gerado com PyInstaller; a abertura foi bloqueada pela política
+   de Controle de Aplicativo do ambiente, sem validação do binário.
+   A versão Python passou nos 27 testes automatizados.
+   Registro: evidencias/executavel_windows.txt.
+   Reconstrução opcional: build_exe.py.
+
+5. Exemplos válidos e inválidos: examples/.
+   Válidos: combate.rsp, valido.rsp e escopos.rsp.
+   Inválidos: erro_lexico.rsp, erro_sintatico.rsp e erros_semanticos.rsp.
+   laboratorio.rsp: arquivo editável para experimentar pelo menu.
+
+6. Exemplos reais de execução: evidencias/.
+   Mostram AST, tabela de símbolos e diagnósticos com linha/coluna.
+   Testes automatizados: test_analyzer.py.
+   Execute: python -m unittest -v
+   Resultado registrado: evidencias/testes.txt (27 testes aprovados).
+
+O programa é um frontend de compilador: analisa os códigos recebidos.
+Não interpreta o combate nem executa os comandos chat da linguagem.

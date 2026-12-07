@@ -1,0 +1,41 @@
+=== RESPAWNSCRIPT: ÁRVORE SINTÁTICA ABSTRATA ===
+Programa @1:1
+  Declaracao [('hp', 'vida')] @1:10
+    hp [100] @1:17
+  Declaracao [('hp', 'vida')] @2:10
+    hp [80] @2:17
+  Declaracao [('buff', 'escudo')] @3:12
+    hp [42] @3:21
+  Atribuicao [fantasma] @4:1
+    hp [10] @4:12
+  Quest @5:1
+    Variavel [vida] @5:8
+    Bloco @5:14
+      Declaracao [('hp', 'segredo')] @6:14
+        hp [1] @6:24
+  Chat @8:1
+    Variavel [segredo] @8:6
+  Atribuicao [vida] @9:1
+    mana [2.5] @9:8
+  Chat @10:1
+    Binario [+] @10:10
+      buff [True] @10:6
+      hp [1] @10:12
+
+=== TABELA DE SÍMBOLOS (histórico dos escopos) ===
+nome | tipo | escopo | profundidade | declaração
+vida | hp | 0 | 0 | 1:10
+escudo | buff | 0 | 0 | 3:12
+segredo | hp | 1 | 1 | 6:14
+
+=== DIAGNÓSTICOS ===
+SEMÂNTICO 2:10: Variável 'vida' já declarada neste escopo.
+SEMÂNTICO 3:12: Tipo incompatível: não é possível atribuir hp a buff.
+SEMÂNTICO 4:1: Variável 'fantasma' não declarada neste escopo.
+SEMÂNTICO 5:8: Condição exige buff, recebeu hp.
+SEMÂNTICO 8:6: Variável 'segredo' não declarada neste escopo.
+SEMÂNTICO 9:1: Tipo incompatível: não é possível atribuir mana a hp.
+SEMÂNTICO 10:10: Operador + incompatível com buff e hp.
+GAME OVER: programa rejeitado.
+
+Código de retorno: 1
